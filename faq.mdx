@@ -55,6 +55,10 @@ Choose a suggestion or define your own task; each path ends with `ai-ready` on a
 - On the status page, click **Let Orbi do this** next to an Issue you already have.
 - On GitHub, create an Issue in your connected repository and add the `ai-ready` label yourself. See [file your first Issue](/first-issue).
 
+### Does mentioning Orbi in a pull request start a delivery?
+
+No. A mention in a pull request does not start work. To start a delivery, create an Issue in a connected repository and add `ai-ready`, or dispatch it from the status page. If the delivery is already running and you need to change the work, comment on the linked Issue or edit its body. See [your first Issue](/first-issue) and [steering a delivery](/delivery-lifecycle#steering-a-delivery-that-is-already-running).
+
 ### How long until it starts?
 
 Usually within a minute. Adding `ai-ready`, on GitHub or from the status page, wakes the runner for that repository. If that signal is lost, the regular five-minute timer picks the Issue up.
@@ -84,6 +88,10 @@ Yes: close the Issue. Orbi does not pick up a closed Issue again. A coding sessi
 ### Will Orbi review its own code?
 
 The review runs in a separate session that did not write the code, and it repairs what it finds before anything reaches the merge gate. It is not the same session marking its own work — though it is still Orbi, so your own CI is what makes the guarantee concrete.
+
+### Can Orbi fix unresolved comments on a delivery pull request?
+
+Each independent review reads the delivery Issue and the current PR's conversation comments, formal reviews and inline review comments. In that review session, Orbi fixes the Blocker/Major findings it identifies before the merge gate. This does not guarantee that every open review thread will be fixed or marked resolved. To request a specific change, comment on the linked delivery Issue. See [steering a delivery](/delivery-lifecycle#steering-a-delivery-that-is-already-running).
 
 ### Does it merge without my approval?
 
