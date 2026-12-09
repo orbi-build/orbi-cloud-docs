@@ -4,55 +4,62 @@ sidebarTitle: "Status page"
 description: "How do I read progress, tasks, projects and usage in Orbi Cloud?"
 ---
 
-The [status page](https://orbi.build/api/) shows deliveries in progress, items that need you, connected projects and usage. Open your avatar menu for account settings; it contains **AI model**, **Orbi message language** and **Notifications**.
+The [status page](https://orbi.build/api/) shows what needs you, each connected project with its task history and versions, Orbi's suggestions, and usage. Account settings are under your avatar menu: **AI model**, **Orbi message language**, **Notifications** and **Repository**.
 
 You can also get here from GitHub: Orbi's task notices on an Issue (progress, started, PR opened, questions, blocked or recovered, review, hand-off, merged and release) include a **Project status: Open project status** line; replies that only confirm a command or your answer do not, and an Issue that Orbi Cloud creates for you has a **View project status in Orbi** link above the request (an Issue from **Write a request** opens with a `Submitted by @you via Orbi` line first). Either link opens that repository's project page.
 
-## Next
+## During setup
 
-The main card changes with the work. During setup it shows your current step. During a delivery it names the Issue and shows its three steps, **Writing code → Checking → Merging**, the latest reported activity and a folded **Latest progress**. The report describes what the session most recently said it was doing; the Issue labels and pull request determine the delivery result.
+Until you have handed Orbi a first task, the top card is a five-step checklist with a progress count such as **4 of 5 steps done**: **Sign in**, **Install GitHub App**, **Connect repository**, **Prepare work environment** and **Write your first request**. The step to do now is marked **Do this now**, and the installation, connection and first-request steps have a short **How to do this step** video. The environment step updates automatically while Orbi prepares it, usually in 10–20 seconds; if it fails, the step says so and **View failure reasons and repair steps** opens the details.
 
-When something needs you, the main card shows the selected task’s reason and action. With several waiting items, use **N more need you** to move to another without leaving the page. The multi-project overview can also show the total number of items needing attention. Follow the action for the selected Issue: approve its PR, add detail or confirm Orbi’s proposal, correct a missing base branch, have Orbi file a fix ticket for a failing base branch, or read Orbi’s blocked comment. See [troubleshooting](/troubleshooting).
-
-### Headlines
-
-| Situation | What to do |
-|---|---|
-| Work environment is being prepared | Wait; usually 10–20 seconds. If it takes longer or fails, use the reason and help link on the page |
-| Orbi is reading the repository | Wait for suggestions, usually about 2 minutes, or write your own request |
-| Orbi is waiting for the first request | Review a suggestion, dispatch an existing Issue, or use **Write a request** |
-| A delivery is running | Read its Issue and progress; another request queues behind it |
-| A task needs detail | Use **Add the details** to update the original request |
-| Orbi proposes a split or acceptance criteria | Check the proposal, **Edit** it if needed, then **Split it like this** or **Start with these**. See [troubleshooting](/troubleshooting#when-orbi-has-already-proposed-a-fix) |
-| A change needs approval | Open its PR on GitHub and review it |
-| A task is blocked | Read the explanation and repair the cause before [restarting it](/troubleshooting#ai-blocked) |
-| A task is blocked because the base branch's own checks fail | **Have Orbi file the fix ticket**, or fix the base branch yourself. See [troubleshooting](/troubleshooting#checks-on-the-base-branch-itself-are-failing) |
-| New tasks are paused because of usage limits | Follow [limits and quotas](/limits-and-quotas) |
-| Task state cannot be read | Follow the refresh or sign-in instruction; an unreadable state is not an empty queue |
-
-Suggestions can appear in the main card while a project is idle, or in a separate **Orbi also suggested these** card while work is running. **Let Orbi do this** hands a suggestion to Orbi straight away: an existing Issue gets `ai-ready`, and a new task is created as an Issue and started. **Review the draft first**, next to it, opens the draft so you can change it before handing it off. Suggestions Orbi expects to touch at most two files are labelled **About 10 minutes to a PR**. **Why this** expands the reason for a suggestion.
+The last step offers the fastest ways to start: a suggestion Orbi made after reading your repository, with **Let Orbi do this** and **Review the draft first**; **Write a request**; **New Issue on GitHub (starts right away)**; or **Pick an existing Issue**. It is complete once you hand over the first task; it does not wait for a merge. Release creation and subscription are separate actions, not extra setup steps.
 
 Try it free for 14 days; see [Limits and quotas](/limits-and-quotas) for the rules.
 
-With several projects, use **All** or a project selector. **All** starts with one suggestion per ready project; expand the remaining suggestions to see more. Choose a project before requesting a new batch. See [your first Issue](/first-issue).
+![The setup checklist on the Orbi Cloud status page: four steps done and the first request offered as the fifth](/images/status-setup-checklist.png)
 
-### Setup progress
+## What needs you
 
-There are **five** steps: **Sign in → Install GitHub App → Connect repository → Prepare work environment → Write your first request**. The last step is complete once you hand over the first task; it does not wait for a merge. Release creation and subscription are separate actions, not extra setup steps.
+After setup, the top of the page stays clear unless something needs you. When it does, a card headed **N tasks need your attention** lists each task with its reason and the action for it. A line under the heading says what the rest of the work is doing, so one stuck task does not read as a stopped project. With several projects the heading counts items across all of them and each task names its project.
 
-The installation, connection and first-request steps have short how-to videos. The environment step updates automatically while Orbi prepares it.
+![The card headed 4 tasks need your attention, with the reason and the action for each task](/images/status-needs-attention.png)
 
-## Project overview
+| The card says | What to do |
+|---|---|
+| The request needs more detail before Orbi can start | **Add the details** opens the request so you can add what is missing. See [write a request](/write-a-requirement#add-detail-to-an-existing-request) |
+| Orbi proposes a split or acceptance criteria | Check the proposal, **Edit** it if needed, then **Split it like this** or **Start with these**. See [troubleshooting](/troubleshooting#when-orbi-has-already-proposed-a-fix) |
+| A temporary failure, such as GitHub not responding or the model provider's rate limit | **Retry** |
+| A failure to fix on the Issue, such as tests that did not pass or a run that produced no commit | **Edit the ticket on GitHub** and say on the Issue what to change, then **Fixed — let Orbi continue** |
+| Orbi is waiting for a decision from you | **Reply to Orbi on GitHub** and answer under Orbi's comment |
+| The project requires an approval before merging | **Open PR #N**, approve it on GitHub, and Orbi merges it |
+| The base branch is missing, or was changed after the work started | Correct the base branch. See [connecting a repository](/connect-repository#changing-the-base-branch) |
+| The base branch's own checks fail | **Have Orbi file the fix ticket**, or fix the base branch yourself. See [troubleshooting](/troubleshooting#checks-on-the-base-branch-itself-are-failing) |
+| New tasks are paused because of usage limits | Follow [limits and quotas](/limits-and-quotas) |
+| Task state cannot be read | Follow the refresh or sign-in instruction; an unreadable state is not an empty queue |
 
-The **Project** / **Projects** area summarizes each connected project's current work, including the Issue number and title when work is running. **Manage projects** opens repository management and shows the used allowance and plan limit. An official example copy is listed separately and does not use a real-project slot.
+**See Orbi's note** opens the comment Orbi left on the Issue, which carries the full explanation. More causes and their fixes are in [troubleshooting](/troubleshooting).
 
-With one project, its current state and task history appear directly. With several, open a project row for its base branch, current version, progress, task history and **Versions**. The multi-project overview does not merge every project's task table into one.
+## Projects
+
+The **Project** area (**Projects** when you have several) holds one card per connected project. **Manage projects** opens repository management and shows the used allowance and plan limit, for example **Manage projects (1 / limit 5)**. An official example copy is listed separately and does not use a real-project slot.
+
+A project card shows:
+
+- The repository name, linked to GitHub, and **GitHub connected**.
+- **Base branch** and the branch name.
+- **Write a request**, with **or create an Issue on GitHub** next to it. An Issue created through that link gets the `ai-ready` label automatically, and Orbi works on such Issues in order.
+- [Task history](#task-history).
+- A folded **Versions** section, where you create and switch versions and start a release. See [releases](/releases).
+
+![A project card: repository, base branch, Write a request, task history with filters, and the folded Versions section](/images/status-project-card.png)
+
+With several projects, the area first lists one row per project with a one-line summary, such as **In progress:** and the Issue being worked on, or **Needs you:** and the stuck task. Open a row for that project's card.
 
 To change the base branch, open **Manage projects → Change base branch**, choose an existing branch and save. See [connecting a repository](/connect-repository#changing-the-base-branch).
 
 ### README badge
 
-A public project can show how many deliveries Orbi has merged in it, as a badge at the top of its README. Expand **README badge** on the project row to preview the badge and copy one line of Markdown; after the first merge, **View badge** highlights that entry. The status page offers it for public real projects, not private repositories or example copies.
+A public project can show how many deliveries Orbi has merged in it, as a badge at the top of its README. Expand **README badge** on the project to preview the badge and copy one line of Markdown; after the first merge, **View badge** highlights that entry. The status page offers it for public real projects, not private repositories or example copies.
 
 The line looks like this, here for `orbi-build/orbi`:
 
@@ -66,27 +73,48 @@ The number updates as Orbi delivers, with a cache of about an hour. Clicking the
 
 ## Task history
 
-For a single project, **Task history** is a list showing the Issue, status and update time. It starts with the three most recently updated tasks; **Show all (N)** expands the rest and **Hide** folds them again. Times use your browser's local time zone. The filter above the list shows **All**, **In progress**, **Queued**, **Needs your attention** or **Done**. **Needs your attention** holds blocked tasks (even with a PR open), tasks needing detail or your confirmation, and PRs awaiting your approval; a blocked task whose question you have already answered sits under **In progress** while Orbi picks it up.
+**Task history** on the project card lists that project's tasks, most recently updated first. It starts with the three most recent; **Show all (N)** expands the rest and **Hide** folds them again. The filter above the list narrows it to **In progress**, **Queued**, **Needs your attention** or **Done**. **Needs your attention** holds blocked tasks (even with a PR open), tasks needing detail or your confirmation, and PRs awaiting your approval.
 
-In the selected-project details of a multi-project account, history still uses three tabs:
+Each task takes up to three lines:
 
-| Tab | What is in it |
-|---|---|
-| **In progress** | Open tasks queued or coding without a PR, plus tasks that are blocked or need detail or your confirmation, even with a PR open |
-| **Under review** | Open tasks with a PR: checking, **Fix needed**, or waiting for approval |
-| **Done** | Merged or closed tasks |
+1. The Issue number and title, with a status tag: **In progress**, **PR under review**, **Queued**, **Blocked**, **Awaiting approval**, **Needs detail** or **Merged**.
+2. When it last changed, and the action that fits: **View PR #N** once a pull request exists, or **View failure reasons and repair steps** on a blocked task, which shows the reason and the same buttons as the card at the top of the page. Times use your browser's local time zone.
+3. A folded **Run details** line: total run time, AI calls, how many times the run was resumed, tokens split into input, output and cache, and the task's current GitHub label. Usage that has not been reported is not counted as zero.
 
-A queued task says what it is waiting for, including unresolved Issue dependencies. **View progress** selects that task's progress. When usage has been reported, the task also shows elapsed time, AI calls and tokens split into input, output and cache; an interrupted run can show its resume count. Usage that has not been reported is not counted as zero.
+A queued task says what it is waiting for: the task Orbi is working on now, or an open Issue it depends on (**Waiting for #N to close before Orbi starts**). **Prioritize** marks a queued task to be picked up first; the delivery already running continues, and prerequisites still apply.
 
-The [delivery lifecycle](/delivery-lifecycle#what-each-label-means) explains each status. Open the Issue for Orbi's explanation and the PR for the change. If the history cannot be read, that area says so; this does not mean there have been no tasks.
+The [delivery lifecycle](/delivery-lifecycle#what-each-label-means) explains each status. If the history cannot be read, that area says so; this does not mean there have been no tasks.
+
+## Suggestions
+
+After reading your repository, Orbi lists work it can do in an **Orbi also suggested these** card. **Let Orbi do this** hands a suggestion to Orbi straight away: an existing Issue gets `ai-ready`, and a new task is created as an Issue and started. **Review the draft first** opens the draft so you can change it before handing it off. **Why this** expands the reason for a suggestion, and suggestions Orbi expects to touch at most two files are labelled **About 10 minutes to a PR**. **Get new suggestions** asks Orbi to read the repository again.
+
+![The Orbi also suggested these card with two suggestions](/images/status-suggestions.png)
+
+With several projects, the tabs above the list switch between **All** and one project. **All** shows one suggestion per project; choose a project before asking for a new batch. See [your first Issue](/first-issue).
+
+## Delivery review
+
+Once a week Orbi looks back at the deliveries merged in each connected repository during the last 4 weeks, finds the ones that were changed again afterwards, and judges why. The result is a card that sits directly above the suggestions on the status page.
+
+- The heading reads **Orbi reviewed recent deliveries**, with the number of suggestions when there are any. While a review is running it reads **Orbi is reviewing recent deliveries**.
+- The first sentence is the conclusion: how many times deliveries merged in the last 4 weeks were changed again, split by cause. The causes are **the requirement was not clear enough**, **Orbi did not do it right**, **a normal adjustment (the requirement changed, or the code was tidied up along the way)** and **the cause is unclear**. With no rework it says **None of the deliveries merged in the last 4 weeks were changed again afterwards.**
+- Below it are up to three suggestions, each a proposal Issue that Orbi opened in your repository for a problem that showed up more than once. **Let Orbi do this** hands one to Orbi; **See N more** shows the rest. A suggestion disappears from the card once its Issue is closed or merged.
+- **See the full review ›** opens the week's review Issue on GitHub. **Review again** queues a new review, which usually takes a few minutes; the page refreshes when it is done.
+
+When a review produced suggestions, Orbi also emails one summary per account on Monday, with a section for each repository: the conclusion sentence and that week's suggestions, each linking back to this card. The email uses your [Orbi message language](/notifications#choose-the-message-language).
+
+A review uses model tokens, which count toward your [usage](/limits-and-quotas). To stop reviewing a repository, open **Settings → Repository** and untick **Weekly delivery review** for it: that repository is no longer reviewed and no more review emails arrive for it, and the review Issues already created stay as they are. While the review is turned off or your allowance is used up, **Review again** does not start one.
+
+Self-hosted Orbi runs the same review with `orbi insights`; see the [engine documentation](https://docs.orbi.build/insights).
 
 ## Usage and settings
 
-Open the folded **Usage and settings** area for monthly usage, connected-project preparation state and disconnected projects. A preparation failure opens it so you can see the reason, time, error ID and repair step.
+Open the folded **Usage and settings** area for monthly usage, your plan during a trial, and the **Connected projects** table with each project's base branch and **Preparation status**. Disconnected projects are listed below it. A preparation failure adds the reason, time, error ID and repair step to that project's row.
 
-**Monthly AI usage** shows platform tokens and the cached share. Where an allowance applies, it also shows the cap, used percentage and reset time: the 1st at 08:00 Beijing time (00:00 UTC). The meter turns amber at 80% and red at 100%. Usage on your key has a separate **Monthly AI usage (your API key)** line. Cached tokens count toward the allowance too. See [limits and quotas](/limits-and-quotas).
+![Usage and settings: tokens used against the allowance, exact numbers, next reset and the connected projects table](/images/status-usage.png)
 
-**Versions** is available on every plan: under **Usage and settings** for a single project, or in the selected project's details when there are several. It lets you create and switch versions and initiate a release task. See [releases](/releases).
+Where an allowance applies, the first line reads like **58.4M of 1.2B tokens used**, and the meter turns amber at 80% and red at 100%. The line under it gives the exact numbers, the cached share and **Next reset:** in your browser's time zone. **Billing now:** names the plan or trial allowance; once that is used up and your own API key has taken over, the line says so. Cached tokens count toward the allowance too. See [limits and quotas](/limits-and-quotas).
 
 ## The account menu and the footer
 
@@ -96,10 +124,10 @@ The footer offers the Telegram support group, support email and a link to book 1
 
 ## On a phone
 
-The same actions are available on a phone. Expand progress, task history and settings as needed; the selected task and its available action remain together.
+The same actions are available on a phone. The cards stack in one column; each task that needs you keeps its reason and its button together.
 
 ## Refreshing
 
-The page observes delivery state about every **15 seconds** while visible. It pauses observation in a hidden browser tab and refreshes when you return. Environment preparation and repository reading also update without a manual reload.
+The page reads delivery state by itself while it is visible: about every **15 seconds** while it is waiting for a task you just handed off to appear, and about every **60 seconds** otherwise. It pauses in a hidden browser tab and refreshes when you return. Environment preparation and repository reading also update without a manual reload.
 
-A permission error or rate limit pauses progress observation and offers **Refresh progress**. If sign-in expires, sign in again. A report that has stopped arriving is not proof of success or failure: inspect the Issue and PR for the current result.
+A permission error or rate limit pauses the reading and offers **Refresh progress**. If sign-in expires, sign in again. A page that has stopped updating is not proof of success or failure: inspect the Issue and PR for the current result.

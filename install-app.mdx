@@ -11,7 +11,15 @@ Signing in tells Orbi who you are. The App installation is the separate, revocab
 
 ## Install it
 
-Right after your first sign-in, Orbi shows a **Connect repository** page that says **The Orbi GitHub App is not installed yet.** Until the App is installed, the same page appears whether you open the status page or the connect page. The page states what you need to know before installing: installation is free, and Orbi can only change the GitHub repositories you select. Open **All permissions** for the full list. Click **Install the Orbi GitHub App** and you are taken to GitHub's installation screen.
+Right after your first sign-in, Orbi shows a **Connect repository** page whose setup checklist is at **Install GitHub App**. Until the App is installed, the same page appears whether you open the status page or the connect page. Under the **Install the Orbi GitHub App** button, the page states what you need to know before installing:
+
+- It installs only on the repositories you pick, then brings you back.
+- Every change is a normal pull request; your branch protection and required approvals still apply.
+- Installing is free, and you can uninstall at any time on GitHub.
+
+It also says what Orbi cannot do: change repository settings, or read your repository's secrets, Actions variables or environments. Open **All permissions** for the full list. Click **Install the Orbi GitHub App** and you are taken to GitHub's installation screen.
+
+![The Orbi Cloud page shown before the GitHub App is installed, with the Install the Orbi GitHub App button and what the App can and cannot do](/images/install-app.png)
 
 On GitHub's installation screen:
 
@@ -21,10 +29,11 @@ On GitHub's installation screen:
 
 GitHub returns you to Orbi Cloud. If **Confirming the GitHub App installation** appears, let it refresh; after a minute, click **Select repository**. On first setup, a single eligible authorized repository connects automatically on its default branch and opens the status page. With several repositories, you choose one on [Connect a repository](/connect-repository).
 
-The install page also has two folded sections:
+The install page also has:
 
+- **What to choose on GitHub**: the three steps above, in short.
 - **Cannot find your repository?**: if the repository belongs to an organization, choose that organization on GitHub's installation screen first. If the button reads **Install and request** or **Request**, an organization administrator has to approve the installation.
-- **No repository on GitHub yet?**: use **Create a repository from Orbi's example** to create one, then come back and install. One verified official example copy does not use a repository slot. See [trying the example](/quickstart#try-the-official-example).
+- **Want to try first, or no repository on GitHub yet?**: use **Create one from Orbi's sample** to create a repository, then come back and install. One verified official example copy does not use a repository slot. See [trying the example](/quickstart#try-the-official-example).
 
 Try it free for 14 days; see [Limits and quotas](/limits-and-quotas) for the rules.
 

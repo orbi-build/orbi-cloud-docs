@@ -22,8 +22,9 @@ The open-source delivery engine lives in [orbi-build/orbi](https://github.com/or
 | `notifications.mdx` | Account-wide Telegram setup, message language, testing, pausing and recovery |
 | `billing.mdx` | The Free, Solo and Pro plans, subscribing, the billing portal, cancelling |
 | `first-issue.mdx` | Suggested tasks, existing Issues, dispatching work and writing acceptance criteria |
+| `write-a-requirement.mdx` | Describing a change in a sentence, the draft Orbi writes, attachments, questions and hand-off |
 | `delivery-lifecycle.mdx` | The `ai-*` label state machine, the independent review, sharing a delivery |
-| `status-page.mdx` | Suggestions, project overview/detail, task history and settings |
+| `status-page.mdx` | Setup checklist, what needs you, project cards, task history, suggestions, delivery review and usage |
 | `releases.mdx` | Versions, the delivery scope, cutting a release and the gates it passes |
 | `limits-and-quotas.mdx` | The free allowance, the monthly token allowance and the repository limit |
 | `troubleshooting.mdx` | Every failure state and how to recover |
@@ -74,9 +75,11 @@ npx mint@4.2.890 validate
 
 The images in `images/` are captured from the application, not mocked up. They are produced against a local instance seeded with fixture tenants, so no real customer data appears in any of them.
 
-Re-capture them after a user-visible UI change. English pages use `images/`; Chinese pages use `images/zh/`, captured with the product’s Chinese interface. Run the documentation screenshot harness against the same application version as production, with fixture tenants and locale-specific sample data. Capture both languages (`--locale en` and `--locale zh`) and include every scene in the harness so the next run preserves it. Do not replace DOM text or override product fonts for screenshots.
+Re-capture them after a user-visible UI change. English pages use `images/`; Chinese pages use `images/zh/`, captured with the product's Chinese interface. Capture against the newest application version (the `beta` branch of `orbi-build/orbi-cloud`): a release reaches production within a day, so pages written against production would be out of date on arrival. Capture both languages (`--locale en` and `--locale zh`). Do not replace DOM text or override product fonts for screenshots.
 
-The archived image set was captured on **2026-10-15**, against **Orbi Cloud v0.7.40**. The 2026-10-22 update removes references to screenshots of the retired seven-step setup, standalone model page and old status layouts. The pages no longer embed this archived image set; descriptions and the hand-written diagrams describe the current product. Re-capture a scene against the current product before reintroducing it.
+The harness and how to run it are in [`tools/screenshots`](tools/screenshots/README.md). Each image is one card of a page rather than a whole page, so it stays readable at documentation width.
+
+The current image set was captured on **2026-12-09**, against **Orbi Cloud v0.8.92**. It replaces the archived v0.7.40 set (2026-10-15), which no page had embedded since 2026-10-22.
 
 ## Contributing
 

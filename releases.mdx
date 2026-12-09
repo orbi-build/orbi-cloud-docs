@@ -1,5 +1,5 @@
 ---
-title: "Releases"
+title: "Cut a release with Orbi Cloud"
 sidebarTitle: "Releases"
 description: "How do I cut a release, and what does Orbi check before it tags one?"
 ---
@@ -13,7 +13,7 @@ A release is not a development task. There is no model session and no pull reque
 
 ## Versions on the status page
 
-Versions are available on every plan. For one project, open **Usage and settings** → **Versions**; with several projects, open the project’s detail view first. You still decide when to release.
+Versions are available on every plan. Open the folded **Versions** section on the project's card on the status page; with several projects, open the project's row first. During setup, before the first task is handed over, **Versions** is under **Usage and settings**. You still decide when to release.
 
 Try it free for 14 days; see [Limits and quotas](/limits-and-quotas) for the rules.
 
@@ -21,8 +21,10 @@ A version is a GitHub milestone whose title is the version number, like `v1.2.3`
 
 - **Current version:** the version Orbi is working towards, or **Not set (works on every task handed to Orbi)**. **View on GitHub** opens the milestone, or your repository's milestones when none is set.
 - **Unreleased versions**: your open version milestones, with their **Open Issues** count. Other versions offer **Switch to this version**. The current one is marked **Current version** and offers **Create release task**, or **View release task** once it exists. With no open milestones this reads **No open versions**.
-- **New version**: type a version and click **Create and switch**.
+- **New version**: type a version and click **Create and switch**. This also opens that version's release task.
 - **Guide**: a short folded explanation of the buttons.
+
+![The Versions section: current version, unreleased versions with Switch to this version, and New version with Create and switch](/images/status-versions.png)
 
 ### The delivery scope
 
@@ -32,7 +34,7 @@ While no version is set, every `ai-ready` Issue is eligible. You do not need ver
 
 | Button | What it does |
 |---|---|
-| **Create and switch** | Creates the milestone for the version you typed on GitHub and makes it the current version. It does not create a release task |
+| **Create and switch** | Creates the milestone for the version you typed on GitHub, makes it the current version, and opens that version's release task. Orbi releases it once the other tasks in the version are done. If the version was already released, the page says so and no release task is created |
 | **Switch to this version** | Makes that version the current version |
 | **Create release task** | Opens a **Release vX** Issue in your repository, labelled `ai-ready` and `ai-release`, and makes that version the current version |
 
@@ -40,7 +42,7 @@ Version numbers must be a leading `v` followed by dot-separated numbers, such as
 
 ## Cut a release
 
-When the work for a version is in, make it the current version with **Switch to this version** if it is not already, then click **Create release task** on its row.
+A version made with **Create and switch** already has its release task, so there is nothing more to click: Orbi releases it once the other tasks in the version are done. For a version without one (a milestone you created on GitHub, for example), make it the current version with **Switch to this version** if it is not already, then click **Create release task** on its row.
 
 Orbi opens the Release Issue. While any other Issue in that milestone is still open, it leaves the release queued at `ai-ready` until they are closed; this queueing has no time limit. After the milestone is ready, Orbi runs the release, updates the version file when applicable, tags and publishes the GitHub Release, and closes the Issue. Updating the version file affects your site only through your own release or deployment process.
 
@@ -58,6 +60,7 @@ If a release stops because the milestone is missing, the blocked Issue on the st
 | **No connected repository: connect one first, then cut a release.** | No repository is connected to this account | [Connect one](/connect-repository) |
 | **The repository root could not be read right now (GitHub API error), so no Release Issue was created; please retry later.** | GitHub did not answer when Orbi looked for the version file | Retry later |
 | **GitHub did not respond, so the Release Issue was not created; please retry later.** | GitHub could not be reached | Retry later |
+| **Could not create the Release task: this version has already been released.** | The repository already has a tag for this version | Choose the next version number |
 | **This repository is not connected to the current account. The delivery scope was not changed.** | When switching versions: the repository was disconnected or belongs to another account | [Connect it](/connect-repository) |
 | **The repository delivery scope was not changed, and the control plane was not changed either. Check the GitHub App's Contents write permission and try again.** | When switching versions: Orbi could not write to the repository | Check the App's permissions; reinstall it if needed |
 
