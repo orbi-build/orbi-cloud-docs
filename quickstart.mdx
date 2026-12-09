@@ -29,7 +29,7 @@ GitHub asks you to authorize Orbi Cloud. This step only establishes who you are;
 The page opens in Chinese if your browser prefers Chinese. Switch with 🇨🇳 ZH | 🇺🇸 EN in the top right of the sign-in page, or later from the account menu (your avatar, top right). The choice is remembered for a year.
 </Note>
 
-**Success:** you are signed in, with your GitHub avatar and login in the top right. If you have not installed the App yet, the page you land on is titled **Connect repository** and says **The Orbi GitHub App is not installed yet.** Otherwise it is the status page; the browser tab reads **Orbi Cloud Status**.
+**Success:** you are signed in, with your GitHub avatar and login in the top right. If you have not installed the App yet, the page you land on is titled **Connect repository** and its checklist is at **Install GitHub App**. Otherwise it is the status page; the browser tab reads **Orbi Cloud Status**.
 
 ## 2. Install the Orbi GitHub App
 
@@ -65,6 +65,8 @@ If preparation fails instead, the status page says so in the main status card, a
 
 When suggestions are ready, the main card says **Orbi has read your repository and suggests starting with this.** and shows one task:
 
+![The setup checklist at its last step, with a suggested first task and the Let Orbi do this button](/images/status-setup-checklist.png)
+
 - **Let Orbi do this** hands the task to Orbi straight away: an existing Issue gets `ai-ready`, and a new task is created as an Issue and started.
 - **Review the draft first** opens the draft already prepared for you. Tell Orbi what to change if needed, then click **Hand off to Orbi**. Opening the draft does not create an Issue; handing it off does.
 - **Your own task:** use **Write a request**, **New Issue on GitHub (starts right away)↗**, or **Pick an existing Issue (N)** on the same card.
@@ -77,7 +79,7 @@ When suggestions are ready, the main card says **Orbi has read your repository a
 
 With the environment ready and quota available, a task normally starts within about a minute; queued work and version scope can make it wait. The regular pickup runs every five minutes.
 
-**Success:** within a few minutes the label `ai-in-progress` appears on the Issue, the headline becomes **Orbi is coding** and shows the active Issue and its progress, and the task appears in **Task history**.
+**Success:** within a few minutes the label `ai-in-progress` appears on the Issue, and the task appears in **Task history** on the status page with the status **In progress**.
 
 From here Orbi writes the code, opens a pull request, checks it in a separate session and repairs what the check finds. The Issue reaches `ai-merged` once the checked commit is merged.
 

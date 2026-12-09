@@ -1,9 +1,19 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "name": "Orbi Cloud",
+  "description": "User documentation for Orbi Cloud, the hosted version of Orbi: connect a GitHub repository, hand off Issues, and Orbi implements, tests, independently reviews and merges each change.",
   "theme": "mint",
   "colors": {
     "primary": "#1d76db"
+  },
+  "seo": {
+    "organization": {
+      "name": "Orbi",
+      "url": "https://orbi.build",
+      "sameAs": [
+        "https://github.com/orbi-build"
+      ]
+    }
   },
   "navigation": {
     "languages": [
@@ -104,6 +114,10 @@
         "navbar": {
           "links": [
             {
+              "label": "自托管文档",
+              "href": "https://docs.orbi.build/zh"
+            },
+            {
               "label": "GitHub",
               "href": "https://github.com/orbi-build/orbi"
             }
@@ -111,7 +125,7 @@
           "primary": {
             "type": "button",
             "label": "价格",
-            "href": "https://orbi.build/cloud/?ref=cloud-docs-nav"
+            "href": "https://orbi.build/zh/cloud/?ref=cloud-docs-nav"
           }
         }
       }
@@ -119,6 +133,10 @@
   },
   "navbar": {
     "links": [
+      {
+        "label": "Self-hosted docs",
+        "href": "https://docs.orbi.build"
+      },
       {
         "label": "GitHub",
         "href": "https://github.com/orbi-build/orbi"

@@ -20,7 +20,7 @@ For a new bug report, add `bug` alongside `ai-ready`. Use `ai-fix-needed` only t
 
 The label already exists — [preparing the work environment](/provisioning) created it along with the rest of the `ai-*` set.
 
-Once Orbi picks it up, `ai-in-progress` appears on the Issue, the status page headline becomes **Orbi is coding** and shows the active Issue and its progress, and the Issue appears in **Task history**.
+Once Orbi picks it up, `ai-in-progress` appears on the Issue, and the Issue appears in **Task history** on the status page with the status **In progress**.
 
 <Warning>
 The single most common reason nothing happens is a missing label. An Issue without `ai-ready` is never picked up, however long it waits — writing the Issue is not enough on its own.
@@ -39,7 +39,7 @@ After connecting, Orbi reads the repository and suggests work it can do. **Orbi 
 
 Try it free for 14 days; see [Limits and quotas](/limits-and-quotas) for the rules.
 
-Use **Why this ›** to expand the reason. On the first-task card, **See N more suggestions** expands the list and **Show others** at its end reads the repository again; in a project's suggestion section the button is **Get new suggestions** (with several projects it names the project); with no suggestions available, use **Get suggestions**. Reading usually takes about 2 minutes, and you can leave the page.
+In a project's suggestion list, **Why this** expands the reason. On the first-task card, **See N more suggestions** expands the list and **Show others** at its end reads the repository again; in a project's suggestion section the button is **Get new suggestions** (with several projects it names the project); with no suggestions available, use **Get suggestions**. Reading usually takes about 2 minutes, and you can leave the page.
 
 The other entry points remain available: **Write a request**, other existing Issues listed on the page, and GitHub’s new-Issue form. The button next to each existing Issue, **Let Orbi do this**, dispatches it immediately. **Create an Issue on GitHub** preselects `ai-ready` (or the repository's own queue label when `.github/orbi.toml` sets `dispatch_label`; see [what each label means](/delivery-lifecycle#what-each-label-means)), so submitting enters the queue directly. Issues already carrying any `ai-*` label are excluded from the available list.
 
@@ -85,4 +85,4 @@ Add the **`p0`** label to have an Issue picked up ahead of others. The pickup or
 
 Follow it on the Issue's labels or on [the status page](/status-page). The sequence you are looking for is `ai-in-progress` → `ai-pr-opened` → `ai-merged`; a repair round shows up as `ai-fix-needed` in between, which is normal.
 
-When something needs you — an approval, a confirmation, missing detail, or a blocked Issue — the status page says so in the main status card, in the items that need your attention.
+When something needs you — an approval, a confirmation, missing detail, or a blocked Issue — the status page lists it in the card at the top, with the reason and the button for the next step.

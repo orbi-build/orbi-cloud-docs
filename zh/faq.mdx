@@ -75,7 +75,7 @@ App 只能访问你选中的仓库，一开始可以只选一个小仓库；每�
 
 从交给 Orbi 到合并，中位数约 17 分钟。这是 2026-11-20 的快照，之后不再更新：Orbi Cloud 客户仓库此前 30 天共合并 19 个需求，只有 2 个超过 1 小时。小而清楚的改动最快；改动大、评审后返工、CI 慢，都会加时间。Orbi 要先问您问题时，状态页会显示「Orbi 需要您补充信息」，任务会等到您回答。
 
-开工以后在状态页看进度：标题写着当前阶段，比如「Orbi 正在写代码」「Orbi 正在检查改动」，「查看进度」能看到它在做什么。这张任务的用量上报后，「任务记录」还会显示已用时间。见[状态页](/zh/status-page)和[交付生命周期](/zh/delivery-lifecycle)。
+开工以后在状态页的「任务记录」里看：状态标签写着当前阶段，比如「进行中」「Orbi 检查中」，旁边是最近一次变化的时间。这张任务的用量上报后，它的「运行详情」里会显示已运行的时间。见[状态页](/zh/status-page)和[交付生命周期](/zh/delivery-lifecycle)。
 
 ### 跑到一半我改主意了怎么办？
 
@@ -99,11 +99,11 @@ App 只能访问你选中的仓库，一开始可以只选一个小仓库；每�
 
 ### 主干本来就红着，Orbi 还能合并吗？
 
-同一检查在已评审的 PR 和主干（PR 的目标分支）上都失败时，Orbi 会暂停交付。评论会说明 PR 已做好、正等目标分支的检查恢复，并逐项列出失败检查、运行链接和开头几行报错。有仓库写权限的人在原交付 Issue 上回复 `/orbi fix-base`，会为目标分支新建或复用一张开放的修复票，票里列出所有失败的检查，标上 `ai-ready` + `p0`（最高优先级；仓库的 `.github/orbi.toml` 设了 `dispatch_label` 时用那个标签代替 `ai-ready`，见[交付生命周期](/zh/delivery-lifecycle)里「每个标签的含义」一节）。在状态页上点「让 Orbi 开修复票」，会替你发这条命令。本次暂停时记录的目标分支检查全部变绿后，原 PR 可恢复交付，重新评审，通过合并门禁后再合并。见[问题排查](/zh/troubleshooting)里「基础分支自己的检查没通过」一节，以及[引擎的恢复流程](https://docs.orbi.build/workflow)。
+同一检查在已评审的 PR 和主干（PR 的目标分支）上都失败时，Orbi 会暂停交付。评论会说明 PR 已做好、正等目标分支的检查恢复，并逐项列出失败检查、运行链接和开头几行报错。有仓库写权限的人在原交付 Issue 上回复 `/orbi fix-base`，会为目标分支新建或复用一张开放的修复票，票里列出所有失败的检查，标上 `ai-ready` + `p0`（最高优先级；仓库的 `.github/orbi.toml` 设了 `dispatch_label` 时用那个标签代替 `ai-ready`，见[交付生命周期](/zh/delivery-lifecycle)里「每个标签的含义」一节）。在状态页上点「让 Orbi 开修复票」，会替你发这条命令。本次暂停时记录的目标分支检查全部变绿后，原 PR 可恢复交付，重新评审，通过合并门禁后再合并。见[问题排查](/zh/troubleshooting)里「基础分支自己的检查没通过」一节，以及[引擎的恢复流程](https://docs.orbi.build/zh/workflow)。
 
 ### `ai-blocked` 是什么意思？
 
-是有意的停止，表示需要人来决定下一步，不是崩溃。修掉原因后，仍有开放 PR 就把 `ai-blocked` 换成 `ai-fix-needed`；没有 PR 就换成 `ai-ready`。见[问题排查](/zh/troubleshooting)。
+是有意的停止，表示需要人来决定下一步，不是崩溃。修掉原因后，点状态页卡片上的按钮（「重试」或「已改好，让 Orbi 继续」），或者自己换标签：仍有开放 PR 就把 `ai-blocked` 换成 `ai-fix-needed`；没有 PR 就换成 `ai-ready`。见[问题排查](/zh/troubleshooting)。
 
 ### 不一直开着页面，也能收到 Telegram 提醒吗？
 
@@ -117,11 +117,11 @@ App 只能访问你选中的仓库，一开始可以只选一个小仓库；每�
 
 ### 多少钱？
 
-Solo 每月含 4 亿 tokens、一个仓库；Pro 每月含 12 亿 tokens、最多五个仓库。两档都可按月或按年付费。没有按 token 的超额计费；额度用完且没有配置自己的 API key 时，新的交付暂停。当前价格见[价格页](https://orbi.build/cloud/?ref=cloud-docs-faq)，订阅见[付费](/zh/billing)。
+Solo 每月含 4 亿 tokens、一个仓库；Pro 每月含 12 亿 tokens、最多五个仓库。两档都可按月或按年付费。没有按 token 的超额计费；额度用完且没有配置自己的 API key 时，新的交付暂停。当前价格见[价格页](https://orbi.build/zh/cloud/?ref=cloud-docs-faq)，订阅见[付费](/zh/billing)。
 
 ### 额度够跑多少次交付？
 
-取决于任务大小、代码库大小和 prompt caching。[价格页](https://orbi.build/cloud/?ref=cloud-docs-faq)上有各套餐当前的实测区间。
+取决于任务大小、代码库大小和 prompt caching。[价格页](https://orbi.build/zh/cloud/?ref=cloud-docs-faq)上有各套餐当前的实测区间。
 
 ### 付费套餐的月额度用完会怎样？
 
@@ -129,7 +129,7 @@ Solo 每月含 4 亿 tokens、一个仓库；Pro 每月含 12 亿 tokens、最�
 
 ### 额度掉得很快，为什么？
 
-打开状态页的「用量与设置」，看「本月 AI 用量」那一行的「其中缓存」百分比。缓存读取和输入、输出一样计入额度，缓存占比不影响额度消耗的速度；额度用得快，说明任务本身用的 tokens 多。
+打开状态页的「用量与设置」，看用量条下面那一行的「其中缓存」百分比。缓存读取和输入、输出一样计入额度，缓存占比不影响额度消耗的速度；额度用得快，说明任务本身用的 tokens 多。
 
 ### Orbi 会用掉我的 GitHub Actions 时长吗？
 
@@ -184,7 +184,7 @@ scope 来自标题与版本号完全一致的 milestone，而这个 milestone �
 
 ### 这和自托管的 Orbi 是一回事吗？
 
-交付引擎是同一套，区别在于谁运维 runner。引擎开源，自托管永久免费：[orbi.build](https://orbi.build/?ref=cloud-docs-faq)。
+交付引擎是同一套，区别在于谁运维 runner。引擎开源，自托管永久免费：[orbi.build](https://orbi.build/zh/?ref=cloud-docs-faq)。
 
 ### 能把 Orbi 交付的成果给别人看吗？
 

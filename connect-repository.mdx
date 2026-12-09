@@ -13,11 +13,14 @@ Connecting is self-service: you pick the repository and the base branch on the c
 
 On first setup, with no repository connected, if your App installation covers exactly one repository and it is unarchived with Issues enabled, it connects automatically on its default branch. The selection form is skipped. If the selection form appears, use it to choose the repository and base branch.
 
-Before you have connected anything, the main status card on the status page says **Connect a GitHub repository first**; click **Connect repository**. Once you have a repository, click **Manage projects** in the top right of the project overview on the status page, which opens the same page.
+Before you have connected anything, the status page asks you to connect a repository (during setup, the checklist is at **Connect repository**); click the **Connect repository** button there. Once you have a repository, click **Manage projects** in the top right of the project overview on the status page, which opens the same page.
 
 1. **Repository**: pick from the repositories your GitHub App installation covers. With more than 8 repositories, a **Search repositories** box appears; type part of the name to filter the list.
 2. **Base branch**: the branch Orbi opens pull requests against. Selecting a repository loads its real branches and preselects its default branch, so usually you just confirm. Only existing branches can be selected. If the branch list cannot be read, refresh and retry; the connect button is unavailable until it can be verified.
-3. Click **Connect repository**. The button changes to **Connecting…** while it works; you do not need to click again.
+3. **Let search engines list this repository's delivery record page** is ticked by default. It only decides whether search engines may list the page of merged deliveries described under [sharing a delivery](/delivery-lifecycle#sharing-a-delivery); a private repository's page is never public. You can change it later under **Settings → Repository**.
+4. Click **Connect repository**. The button changes to **Connecting…** while it works; you do not need to click again.
+
+![The connect form: Repository, Base branch, the search-engine listing checkbox and the Connect repository button](/images/connect.png)
 
 Connecting opens that project’s status page and starts [preparing the work environment](/provisioning). Once ready, Orbi reads the repository and suggests work. **Let Orbi do this** hands a suggestion to Orbi straight away; **Review the draft first** opens the draft so you can change it before handing it off. You can still [write your own request](/write-a-requirement) or create an Issue with `ai-ready` on GitHub.
 

@@ -75,7 +75,7 @@ It depends entirely on the size of the task. Small, well-specified changes finis
 
 About 17 minutes is the median time from handing a request to Orbi to merging it. This is a snapshot taken on 2026-11-20 and not kept up to date: Orbi Cloud customer repositories had 19 merged requests in the previous 30 days, and all but two merged within an hour. A small, clear change is quickest. Large changes, rework after review and slow CI all add time. If Orbi needs an answer from you first, the status page says **Orbi needs more detail from you**, and the task waits until you reply.
 
-To follow a task after it starts, use the status page. The headline names the current stage, such as "Orbi is coding" or "Orbi is checking the change", and **View progress** shows what Orbi is doing. Once usage for the task has been reported, **Task history** also shows how long it has taken. See [the status page](/status-page) and [the delivery lifecycle](/delivery-lifecycle).
+To follow a task after it starts, use **Task history** on the status page. Its status tag names the current stage, such as **In progress** or **PR under review**, with the time it last changed. Once usage for the task has been reported, **Run details** on that task shows how long it has run. See [the status page](/status-page) and [the delivery lifecycle](/delivery-lifecycle).
 
 ### Can I change my mind while it is working?
 
@@ -103,7 +103,7 @@ When a check fails on both the reviewed PR and its base branch, Orbi pauses the 
 
 ### What is `ai-blocked`?
 
-A deliberate stop meaning a person has to decide the next step, not a crash. Fix the cause, then replace `ai-blocked` with `ai-fix-needed` if the PR is still open, or `ai-ready` if there is no PR. See [troubleshooting](/troubleshooting#ai-blocked).
+A deliberate stop meaning a person has to decide the next step, not a crash. Fix the cause, then use the button on the status page card (**Retry**, or **Fixed — let Orbi continue**), or swap the label yourself: replace `ai-blocked` with `ai-fix-needed` if the PR is still open, or `ai-ready` if there is no PR. See [troubleshooting](/troubleshooting#ai-blocked).
 
 ### Can I get a Telegram reminder instead of keeping the page open?
 
@@ -129,7 +129,7 @@ Without your own API key configured, Orbi pauses claiming new Issues; their labe
 
 ### My quota is draining fast. Why?
 
-Open **Usage and settings** on the status page and look at the **Cached** percentage on the **Monthly AI usage** line. Cached tokens count toward the allowance the same as input and output, so the cached share does not change how fast it drains; a fast drain means the tasks themselves use a lot of tokens.
+Open **Usage and settings** on the status page and look at the cached percentage on the line under the usage bar. Cached tokens count toward the allowance the same as input and output, so the cached share does not change how fast it drains; a fast drain means the tasks themselves use a lot of tokens.
 
 ### Will Orbi use up my GitHub Actions minutes?
 
