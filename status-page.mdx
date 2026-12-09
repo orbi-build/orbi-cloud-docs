@@ -4,15 +4,15 @@ sidebarTitle: "Status page"
 description: "How do I read progress, tasks, projects and usage in Orbi Cloud?"
 ---
 
-The [status page](https://orbi.build/api/) shows what needs you, each connected project with its task history and versions, Orbi's suggestions, and usage. Account settings are under your avatar menu: **AI model**, **Orbi message language**, **Notifications** and **Repository**.
+The [status page](https://orbi.build/api/) shows what needs your attention, each connected project with its task history and versions, Orbi's suggestions, and usage. Account settings are under your avatar menu: **AI model**, **Orbi message language**, **Notifications** and **Repository**.
 
-You can also get here from GitHub: Orbi's task notices on an Issue (progress, started, PR opened, questions, blocked or recovered, review, hand-off, merged and release) include a **Project status: Open project status** line; replies that only confirm a command or your answer do not, and an Issue that Orbi Cloud creates for you has a **View project status in Orbi** link above the request (an Issue from **Write a request** opens with a `Submitted by @you via Orbi` line first). Either link opens that repository's project page.
+You can also get here from GitHub. Orbi's task notices on an Issue include a **Project status: Open project status** line; these are the notices about progress, a start, an opened PR, a question, a block or recovery, review, hand-off, merge and release. A reply that only confirms a command or your answer has no such line. An Issue that Orbi Cloud creates for you has a **View project status in Orbi** link above the request, and an Issue from **Write a request** puts a `Submitted by @you via Orbi` line before it. Either link opens that repository's project page.
 
 ## During setup
 
 Until you have handed Orbi a first task, the top card is a five-step checklist with a progress count such as **4 of 5 steps done**: **Sign in**, **Install GitHub App**, **Connect repository**, **Prepare work environment** and **Write your first request**. The step to do now is marked **Do this now**, and the installation, connection and first-request steps have a short **How to do this step** video. The environment step updates automatically while Orbi prepares it, usually in 10–20 seconds; if it fails, the step says so and **View failure reasons and repair steps** opens the details.
 
-The last step offers the fastest ways to start: a suggestion Orbi made after reading your repository, with **Let Orbi do this** and **Review the draft first**; **Write a request**; **New Issue on GitHub (starts right away)**; or **Pick an existing Issue**. It is complete once you hand over the first task; it does not wait for a merge. Release creation and subscription are separate actions, not extra setup steps.
+The last step offers the fastest ways to start: a suggestion Orbi made after reading your repository, with **Let Orbi do this** and **Review the draft first**; **Write a request**; **New Issue on GitHub (starts right away)**; or **Pick an existing Issue**. It is complete once you hand over the first task; it does not wait for a merge. Creating a release and subscribing are things you can do later; neither is a setup step.
 
 Try it free for 14 days; see [Limits and quotas](/limits-and-quotas) for the rules.
 
@@ -79,7 +79,7 @@ Each task takes up to three lines:
 
 1. The Issue number and title, with a status tag: **In progress**, **PR under review**, **Queued**, **Blocked**, **Awaiting approval**, **Needs detail** or **Merged**.
 2. When it last changed, and the action that fits: **View PR #N** once a pull request exists, or **View failure reasons and repair steps** on a blocked task, which shows the reason and the same buttons as the card at the top of the page. Times use your browser's local time zone.
-3. A folded **Run details** line: total run time, AI calls, how many times the run was resumed, tokens split into input, output and cache, and the task's current GitHub label. Usage that has not been reported is not counted as zero.
+3. A folded **Run details** line: total run time, AI calls, how many times the run was resumed, tokens split into input, output and cache, and the task's current GitHub label. Unreported usage is left out rather than shown as zero.
 
 A queued task says what it is waiting for: the task Orbi is working on now, or an open Issue it depends on (**Waiting for #N to close before Orbi starts**). **Prioritize** marks a queued task to be picked up first; the delivery already running continues, and prerequisites still apply.
 
