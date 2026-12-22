@@ -100,6 +100,8 @@ For a project’s delivery history, open `orbi.build/proof/<owner>/<repo>`. It l
 
 Two more pages collect these records. `orbi.build/proof/<owner>` lists the public repositories of one account or organization that their owner keeps listed, and `orbi.build/proof/` lists every such repository across Orbi Cloud with its count of merged deliveries. Private repositories and repositories whose owner turned listing off are counted in the totals without being named.
 
+`orbi.build/data/` summarizes token usage, estimated cost, run time and review rounds across all merged deliveries. The per-delivery file at `orbi.build/data/deliveries.csv` contains only the public repositories the two pages above list. Turn listing off under **Settings → Repository**, or make the repository private, and later downloads no longer include it.
+
 ## Task types
 
 `ai-ready` is the execution switch for every kind of task. A second label chooses which playbook runs:

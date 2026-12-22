@@ -20,7 +20,9 @@ Try it free for 14 days; see [Limits and quotas](/limits-and-quotas) for the rul
 
 ## What needs you
 
-After setup, the top of the page stays clear unless something needs you. When it does, a card headed **N tasks need your attention** lists each task with its reason and the action for it. A line under the heading says what the rest of the work is doing, so one stuck task does not read as a stopped project. With several projects the heading counts items across all of them and each task names its project.
+After setup, the top of the page stays clear unless something needs you. When it does, a card headed **N tasks need your attention** lists each task with its reason and the action for it. A line under the heading says what the rest of the work is doing, so one stuck task does not read as a stopped project. With several projects the heading counts items across all of them and each task names its project. **Write a request** sits at the top right of this card, so you do not have to scroll down to the project card.
+
+While this card is showing, the delivery review and the suggestions below it are each folded into one line; click the heading to open it. The suggestions heading also shows how many there are.
 
 ![The card headed 4 tasks need your attention, with the reason and the action for each task](/images/status-needs-attention.png)
 
@@ -100,11 +102,11 @@ Once a week Orbi looks back at the deliveries merged in each connected repositor
 - The heading reads **Orbi reviewed recent deliveries**, with the number of suggestions when there are any. While a review is running it reads **Orbi is reviewing recent deliveries**.
 - The first sentence is the conclusion: how many times deliveries merged in the last 4 weeks were changed again, split by cause. The causes are **the requirement was not clear enough**, **Orbi did not do it right**, **a normal adjustment (the requirement changed, or the code was tidied up along the way)** and **the cause is unclear**. With no rework it says **None of the deliveries merged in the last 4 weeks were changed again afterwards.**
 - Below it are up to three suggestions, each a proposal Issue that Orbi opened in your repository for a problem that showed up more than once. **Let Orbi do this** hands one to Orbi; **See N more** shows the rest. A suggestion disappears from the card once its Issue is closed or merged.
-- **See the full review ›** opens the week's review Issue on GitHub. **Review again** queues a new review, which usually takes a few minutes; the page refreshes when it is done.
+- **See the full review ›** opens the week's review Issue on GitHub. **Review again…** first explains that the run counts toward your usage; **Start review** starts it and **Cancel** closes the note. A review usually takes a few minutes, and the page refreshes when it is done. With several projects, open one project first to see this control.
 
 When a review produced suggestions, Orbi also emails one summary per account on Monday, with a section for each repository: the conclusion sentence and that week's suggestions, each linking back to this card. The email uses your [Orbi message language](/notifications#choose-the-message-language).
 
-A review uses model tokens, which count toward your [usage](/limits-and-quotas). To stop reviewing a repository, open **Settings → Repository** and untick **Weekly delivery review** for it: that repository is no longer reviewed and no more review emails arrive for it, and the review Issues already created stay as they are. While the review is turned off or your allowance is used up, **Review again** does not start one.
+A review uses model tokens, which count toward your [usage](/limits-and-quotas). To stop reviewing a repository, open **Settings → Repository** and untick **Weekly delivery review** for it: that repository is no longer reviewed and no more review emails arrive for it, and the review Issues already created stay as they are. While the review is turned off or your allowance is used up, **Start review** does not start one.
 
 Self-hosted Orbi runs the same review with `orbi insights`; see the [engine documentation](https://docs.orbi.build/insights).
 

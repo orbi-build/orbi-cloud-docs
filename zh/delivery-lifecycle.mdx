@@ -100,6 +100,8 @@ flowchart LR
 
 还有两个页面汇总这些记录。`orbi.build/proof/<owner>` 列出一个账号或组织名下、仓库主人保持公开收录的公开仓库；`orbi.build/proof/` 列出整个 Orbi Cloud 里所有这样的仓库和各自的合并次数。私有仓库和主人关掉收录的仓库只计入总数，不列名字。
 
+`orbi.build/zh/data/` 汇总全部已合并交付的 token 用量、估算成本、时长和评审轮数。逐票明细在 `orbi.build/data/deliveries.csv`，里面只有上面两个页面会列出的公开仓库；在「设置 → 仓库」里关掉收录，或把仓库转为私有，之后的下载里就没有它。
+
 ## 任务类型
 
 `ai-ready` 是所有类型任务的执行开关。第二个标签决定跑哪套 playbook：
