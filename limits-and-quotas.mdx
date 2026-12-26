@@ -1,43 +1,41 @@
 ---
 title: "Limits and quotas"
 sidebarTitle: "Limits and quotas"
-description: "How do the free trial, monthly token allowance and repository limit work, and what happens when I reach them?"
+description: "When do I need a subscription, how do the monthly token allowance and repository limit work, and what happens when I reach them?"
 ---
 
 
-Three limits apply: the free trial period, the monthly platform token allowance, and how many repositories can be connected at once.
+Three rules apply: working on your own repository needs a subscription, paid plans have a monthly platform token allowance, and each plan limits how many repositories can be connected at once.
 
 None of them ever interrupts a delivery that is already running.
 
 ## At a glance
 
-| | Free trial | Solo | Pro |
+| | Not subscribed | Solo | Pro |
 |---|---|---|---|
-| Deliveries | Unlimited during the trial, within the token allowance | Unlimited within the token allowance | Unlimited within the token allowance |
-| Platform model tokens per month | 60,000,000 (60M) | 400,000,000 (400M) | 1,200,000,000 (1.2B) |
+| Deliveries | One example task | Unlimited within the token allowance | Unlimited within the token allowance |
+| Platform model tokens per month | — | 400,000,000 (400M) | 1,200,000,000 (1.2B) |
 | Real projects connected at once | 1 | 1 | 5 |
 
 Prices and the yearly option are on the [pricing page](https://orbi.build/cloud/?ref=cloud-docs-limits); [billing](/billing) covers subscribing.
 
-## The free trial
+## When you need a subscription
 
-Your free trial starts when you complete GitHub App installation and create your Orbi account, and lasts 14 days. No card is required.
+Orbi works on your own repository once you subscribe to Solo or Pro. If you label an Issue `ai-ready` without a subscription, the label is removed and a comment explains that a subscription is needed, with a link. Once you subscribe, blocked Issues that are still open start automatically; you do not need to re-apply the label. Deliveries already in progress are not interrupted.
 
-The example repository gives you one additional 14-day trial, starting when you first start an example task. You can start it even after the signup trial has ended, provided you have not used this additional trial before. Your trial expires at the later of signup plus 14 days or the first example task's start time plus 14 days. That same expiry applies to both example and ordinary repositories.
+If you are not happy within 14 days of your first subscription, you get a full refund. See [refunds](/billing#refunds).
 
-Deliveries are unlimited during the trial. Platform model usage is capped at 60,000,000 tokens per calendar month (UTC), and the platform allowance is used first. Platform usage and usage on your own key are recorded separately.
+### One free example task
 
-### When trial usage reaches the cap
+You can run one task in the [official example](/quickstart#try-the-official-example) without subscribing. The first example Issue that starts is the free one, and it stays free if it has to be queued again. Another example Issue needs a subscription.
 
-If you have configured your own API key, deliveries switch to it and continue. Otherwise, Orbi pauses claiming new tasks, and the status page says **Your trial usage is used up; new tasks are paused** with a subscription link. Saving your own API key or subscribing resumes delivery. Work already in progress finishes normally.
+### Accounts created before the change
 
-Usage is counted by calendar month. Crossing into a new month resets the allowance without changing the trial's expiry.
+Accounts that signed up before 14-day free trials ended keep the trial they had until its original expiry date, which the status page shows as days left. Starting an example task no longer extends it. During that trial, platform model usage is capped at 60,000,000 tokens per calendar month (UTC); after that, Orbi uses your own API key if you have configured one, and otherwise pauses new tasks. When the trial expires, the rules above apply.
 
-### When the trial ends
+### Prefer to run it yourself?
 
-Except for the first example task described above, new Issues labelled `ai-ready` after the trial ends have that label removed and receive a comment saying **Your free trial has ended.** with a subscription link. Once you subscribe, blocked Issues that are still open start again automatically; you do not need to re-apply the label. Deliveries already in progress are not interrupted.
-
-Subscribed users do not see trial information.
+Orbi's core is open source and free to self-host: [GitHub repository](https://github.com/orbi-build/orbi), [setup guide](https://docs.orbi.build/getting-started).
 
 ## The monthly token allowance
 
@@ -51,7 +49,7 @@ Model usage includes deliveries, drafting requests and generating suggestions. F
 
 ### Watching your usage
 
-Open **Usage and settings** on the status page. During an active trial or subscription the first line reads like **58.4M of 1.2B tokens used**, with a bar that turns amber at 80% and red at 100%. The line under it gives the exact numbers after **Exact:**, the cached share, and **Next reset:** with the date and time in your time zone. **Billing now:** says what is paying for work at the moment, the plan allowance or the trial allowance; once the allowance is used up and your own API key has taken over, the line says so and shows the tokens your key has used this month. An account with no allowance (the trial has ended and there is no subscription) sees a single **Monthly AI usage** line instead.
+Open **Usage and settings** on the status page. With an active subscription the first line reads like **58.4M of 1.2B tokens used**, with a bar that turns amber at 80% and red at 100%. The line under it gives the exact numbers after **Exact:**, the cached share, and **Next reset:** with the date and time in your time zone. **Billing now:** says what is paying for work at the moment, the plan allowance or your own API key; once the allowance is used up and your own API key has taken over, the line says so and shows the tokens your key has used this month. An account without a subscription sees a single **Monthly AI usage** line instead.
 
 **Cached** is the share of this month's tokens that were cache reads. Cache-read tokens count against the allowance just like input and output tokens. If some tasks did not report their usage, the line says how many were left out of the total.
 
@@ -69,7 +67,7 @@ The main status card says **Monthly AI usage is used up: Orbi has paused new tas
 
 Every plan can also connect one verified official example copy without using a real-project slot.
 
-Free and Solo connect one real project at a time; Pro connects up to five. The rule is the same on every plan: at the limit, connecting another repository is refused with **Repository limit reached**, so disconnect one first with **Disconnect a repository**, then connect the new one. Disconnecting does not change the repository on GitHub. A free account can also subscribe to Pro directly; with an active Solo subscription, contact us to upgrade. See [connect a repository](/connect-repository#changing-the-connected-repository).
+Unsubscribed accounts and Solo connect one real project at a time; Pro connects up to five. The rule is the same on every plan: at the limit, connecting another repository is refused with **Repository limit reached**, so disconnect one first with **Disconnect a repository**, then connect the new one. Disconnecting does not change the repository on GitHub. An unsubscribed account can also subscribe to Pro directly; with an active Solo subscription, contact us to upgrade. See [connect a repository](/connect-repository#changing-the-connected-repository).
 
 ## What is never interrupted
 
@@ -81,8 +79,7 @@ Platform upgrades and deployments have the same property: they never restart a d
 
 | Limit | Value | At the limit | To resume |
 |---|---|---|---|
-| Free trial period | 14 days from signup; one additional 14-day example trial, using the later expiry | `ai-ready` removed from new Issues, comment with subscription link | Subscribe; blocked Issues start automatically. An unused example trial can still be started as described above |
-| Trial platform usage | 60,000,000 tokens per calendar month (UTC) | Switch to your own key if configured; otherwise new tasks pause | Save your own key or subscribe; a monthly reset only helps while the trial is still active |
+| Your own repository without a subscription | Not started | `ai-ready` removed from new Issues, comment with subscription link | Subscribe; blocked Issues start automatically |
 | Paid monthly tokens | Solo 400,000,000 · Pro 1,200,000,000, per calendar month (UTC) | Without your own key, new Issues wait; labels stay | Automatic on the 1st at 00:00 UTC, or immediately with your own key or by upgrading (Solo subscribers contact us) |
-| Real project slots | Free and Solo 1 · Pro 5 | Connecting another is refused | Disconnect one first, or move to Pro (Solo subscribers contact us) |
+| Real project slots | Not subscribed and Solo 1 · Pro 5 | Connecting another is refused | Disconnect one first, or move to Pro (Solo subscribers contact us) |
 | Pickup wait | Usually under a minute; earlier work, open dependencies or version scope can make it wait longer | — | — |
