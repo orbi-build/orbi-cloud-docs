@@ -7,7 +7,7 @@ description: "我必须配置模型吗，怎么改成用自己的 API key？"
 
 你不需要配置模型，交付默认使用 Orbi 的平台模型通道。这个通道用的是 DeepSeek V4 Flash，「设置」的「AI 模型」一段会显示「现在使用：Orbi 平台提供的 DeepSeek V4 Flash」。走这个通道时，你的代码和提示词会发给 DeepSeek；DeepSeek 怎么处理这些数据，包括是否用于训练、保留多久，见 [DeepSeek 隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html)。想换别的模型，按下文配置自己的 key。
 
-免费试用 14 天，规则见[额度与限制](/zh/limits-and-quotas)。
+在自己的仓库开工需要先订阅，首次订阅 14 天内不满意全额退款；示例任务免费做一次。规则见[额度与限制](/zh/limits-and-quotas)。
 
 配置自己的 key，也就是 **BYOK**（bring your own key），会给账户加上你自己的 provider 账号作为模型来源。交付先用平台额度，用完后改用你的 key。任务准入规则见[额度与限制](/zh/limits-and-quotas)。
 
@@ -94,6 +94,6 @@ Google Gemini 使用原生 API。以前保存过的 Gemini 官方兼容地址会
 | 什么时候用 | 平台额度可用时 | 平台额度用完之后 |
 | 月度 token 额度 | 见[额度与限制](/zh/limits-and-quotas) | 不适用于你的 key；任务能否开始仍按[额度与限制](/zh/limits-and-quotas)判断 |
 | 模型选择 | 由 Orbi 运维 | 你自己定 |
-| 状态页上的用量 | 对照当前额度计算；「当前计费：」写的是套餐额度或试用额度 | 额度用完后，这一行换成「套餐额度已用完，现在用您的 API key」，并带上你的 key 本月用了多少 token。没有额度的账户则另有一行「本月 AI 用量（您的 API key）」 |
+| 状态页上的用量 | 对照当前额度计算；「当前计费：」写的是套餐额度 | 额度用完后，这一行换成「套餐额度已用完，现在用您的 API key」，并带上你的 key 本月用了多少 token。没有额度的账户则另有一行「本月 AI 用量（您的 API key）」 |
 
 额度怎么计，见[额度与限制](/zh/limits-and-quotas)。
